@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#121110" />
+    <meta name="description" content="Интерактивный слайдер завершённых интерьерных проектов." />
+    <title>Завершённые проекты — подборка интерьеров</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="showcase" aria-label="Завершённые проекты интерьеров">
+      <section class="project-slider" aria-roledescription="карусель" aria-label="Подборка объектов">
+        <div class="project-slider__details" aria-live="polite" aria-atomic="true">
+          <p class="project-slider__eyebrow">Интерьеры / Портфолио</p>
+          <h1 class="project-slider__title" id="project-title"><span>Завершённые</span><span>проекты</span></h1>
+          <p class="project-slider__description" id="project-description"></p>
+
+          <dl class="project-slider__facts">
+            <div class="project-slider__fact">
+              <dt>Город</dt>
+              <dd id="project-city"></dd>
+            </div>
+            <div class="project-slider__fact">
+              <dt>Площадь</dt>
+              <dd id="project-area"></dd>
+            </div>
+            <div class="project-slider__fact">
+              <dt>Срок работ</dt>
+              <dd id="project-duration"></dd>
+            </div>
+            <div class="project-slider__fact">
+              <dt>Бюджет проекта</dt>
+              <dd id="project-budget"></dd>
+            </div>
+          </dl>
+
+          <div class="project-slider__controls" aria-label="Управление слайдами">
+            <button class="project-slider__arrow project-slider__arrow--previous" type="button" aria-label="Предыдущий проект">
+              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M2 8l6-6M2 8l6 6" /></svg>
+            </button>
+            <div class="project-slider__dots" role="group" aria-label="Выбрать проект"></div>
+            <button class="project-slider__arrow project-slider__arrow--next" type="button" aria-label="Следующий проект">
+              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29m0 0-6-6m6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="project-slider__visual">
+          <nav class="project-slider__navigation" aria-label="Проекты"></nav>
+          <figure class="project-slider__figure">
+            <img class="project-slider__image" id="project-image" src="assets/apartment-riverside.jpg" alt="" />
+            <figcaption class="project-slider__caption" id="project-caption"></figcaption>
+          </figure>
+          <p class="project-slider__counter" aria-hidden="true"><span id="current-number">01</span><span class="project-slider__counter-divider">/</span><span id="total-number">03</span></p>
+        </div>
+      </section>
+      <p class="showcase__note">Демонстрационный слайдер — три завершённых интерьерных проекта</p>
+    </main>
+  </body>
+</html>
