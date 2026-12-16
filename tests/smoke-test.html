@@ -6,7 +6,7 @@ const iframe = document.querySelector('iframe');
 const result = document.querySelector('#result');
 const waitForSlider = setInterval(() => {
   const doc = iframe.contentDocument;
-  if (!doc || !doc.querySelector('#current-number')) return;
+  if (!doc || doc.querySelectorAll('.project-slider__tab').length !== 3 || doc.querySelectorAll('.project-slider__dot').length !== 3) return;
   clearInterval(waitForSlider);
 
   const check = (condition, message) => { if (!condition) throw new Error(message); };
