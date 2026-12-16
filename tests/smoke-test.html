@@ -15,10 +15,16 @@ const waitForSlider = setInterval(() => {
     check(current() === '01', 'Начальный слайд должен быть первым');
     check(doc.querySelectorAll('.project-slider__tab')[0].textContent === 'ROSTOV-ON-DON, ADMIRAL.', 'Подпись первого объекта должна совпадать с макетом');
     check(doc.querySelector('#project-image').getAttribute('src').includes('project-admiral.jpg'), 'Должно загружаться изображение из архива макета');
+    check(doc.querySelector('#project-city').textContent === 'Ростов-на-Дону, район Адмирал', 'Первый проект показывает город');
+    check(doc.querySelector('#project-area').textContent === '86 м²', 'Первый проект показывает площадь');
+    check(doc.querySelector('#project-duration').textContent === '4 месяца', 'Первый проект показывает срок ремонта');
+    check(doc.querySelector('#project-budget').textContent === 'от 4,8 млн ₽', 'Первый проект показывает стоимость');
     check(doc.querySelectorAll('.project-slider__tab')[1].textContent === 'SOCHI THIEVES', 'Подпись второго объекта должна совпадать с макетом');
     check(doc.querySelectorAll('.project-slider__tab')[2].textContent === 'ROSTOV-ON-DON PATRIOTIC', 'Подпись третьего объекта должна совпадать с макетом');
     doc.querySelector('.project-slider__arrow--next').click();
     check(current() === '02', 'Стрелка вперёд должна включить второй слайд');
+    check(doc.querySelector('#project-city').textContent === 'Сочи, микрорайон Бытха', 'На втором слайде обновляется город');
+    check(doc.querySelector('#project-area').textContent === '74 м²', 'На втором слайде обновляется площадь');
     doc.querySelector('.project-slider__arrow--next').click();
     doc.querySelector('.project-slider__arrow--next').click();
     check(current() === '01', 'После последнего слайда должен идти первый');
