@@ -1,6 +1,6 @@
 # Слайдер «Completed projects»
 
-Три слайда собраны по предоставленному архиву экспорта Figma `Slider.zip`. Реализация — на HTML, CSS и чистом JavaScript, без сторонних библиотек.
+Три слайда собраны по Figma `Slider.zip`. Реализация — на HTML, CSS и чистом JavaScript, без сторонних библиотек.
 
 ## Запуск
 
@@ -26,4 +26,4 @@ python -m http.server 8000
 - `assets/` — оригинальные фотографии проектов и SVG-заголовок из архива.
 - `tests/smoke-test.html` — браузерная проверка управления.
 
-В экспорте у полей CITY, APARTMENT AREA, REPAIR TIME и REPAIR COST нет значений; поля оставлены пустыми, без выдуманных данных.
+В экспорте у полей CITY, APARTMENT AREA, REPAIR TIME и REPAIR COST нет значений; поля оставлены пустыми.
