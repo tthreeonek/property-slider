@@ -13,6 +13,10 @@ const waitForSlider = setInterval(() => {
   const current = () => doc.querySelector('#current-number').textContent;
   try {
     check(current() === '01', 'Начальный слайд должен быть первым');
+    check(doc.querySelectorAll('.project-slider__tab')[0].textContent === 'ROSTOV-ON-DON, ADMIRAL.', 'Подпись первого объекта должна совпадать с макетом');
+    check(doc.querySelector('#project-image').getAttribute('src').includes('project-admiral.jpg'), 'Должно загружаться изображение из архива макета');
+    check(doc.querySelectorAll('.project-slider__tab')[1].textContent === 'SOCHI THIEVES', 'Подпись второго объекта должна совпадать с макетом');
+    check(doc.querySelectorAll('.project-slider__tab')[2].textContent === 'ROSTOV-ON-DON PATRIOTIC', 'Подпись третьего объекта должна совпадать с макетом');
     doc.querySelector('.project-slider__arrow--next').click();
     check(current() === '02', 'Стрелка вперёд должна включить второй слайд');
     doc.querySelector('.project-slider__arrow--next').click();
@@ -28,7 +32,7 @@ const waitForSlider = setInterval(() => {
     check(current() === '03', 'Третья ссылка должна открыть третий слайд');
     doc.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     check(current() === '01', 'Клавиша вправо также должна переключать по кругу');
-    check(doc.querySelector('#project-image').alt.length > 0, 'У изображения должен быть alt-текст');
+    check(doc.querySelector('#project-image').alt === 'Гостиная с панорамными окнами, креслами и журнальными столиками', 'Для первого фото задан alt-текст');
     check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Страница не должна расширяться за ширину экрана');
     result.textContent = 'PASS: кольцевая логика; точки; ссылки; активные состояния; клавиатура; alt; мобильная ширина';
   } catch (error) {

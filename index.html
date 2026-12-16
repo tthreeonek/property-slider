@@ -3,39 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121110" />
-    <meta name="description" content="Интерактивный слайдер завершённых интерьерных проектов." />
-    <title>Завершённые проекты — подборка интерьеров</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#0c0c0c" />
+    <meta name="description" content="Completed projects — residential interiors." />
+    <title>Completed projects</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <main class="showcase" aria-label="Завершённые проекты интерьеров">
       <section class="project-slider" aria-roledescription="карусель" aria-label="Подборка объектов">
-        <div class="project-slider__details" aria-live="polite" aria-atomic="true">
-          <p class="project-slider__eyebrow">Интерьеры / Портфолио</p>
-          <h1 class="project-slider__title" id="project-title"><span>Завершённые</span><span>проекты</span></h1>
-          <p class="project-slider__description" id="project-description"></p>
+        <div class="project-slider__details">
+          <h1 class="project-slider__title"><img src="assets/completed-projects.svg" alt="Completed projects" /></h1>
 
           <dl class="project-slider__facts">
             <div class="project-slider__fact">
-              <dt>Город</dt>
-              <dd id="project-city"></dd>
+              <dt>CITY:</dt>
+              <dd id="project-city" aria-label="City"></dd>
             </div>
             <div class="project-slider__fact">
-              <dt>Площадь</dt>
-              <dd id="project-area"></dd>
+              <dt>APARTMENT AREA:</dt>
+              <dd id="project-area" aria-label="Apartment area"></dd>
             </div>
             <div class="project-slider__fact">
-              <dt>Срок работ</dt>
-              <dd id="project-duration"></dd>
+              <dt>REPAIR TIME:</dt>
+              <dd id="project-duration" aria-label="Repair time"></dd>
             </div>
             <div class="project-slider__fact">
-              <dt>Бюджет проекта</dt>
-              <dd id="project-budget"></dd>
+              <dt>REPAIR COST:</dt>
+              <dd id="project-budget" aria-label="Repair cost"></dd>
             </div>
           </dl>
 
@@ -53,13 +48,13 @@
         <div class="project-slider__visual">
           <nav class="project-slider__navigation" aria-label="Проекты"></nav>
           <figure class="project-slider__figure">
-            <img class="project-slider__image" id="project-image" src="assets/apartment-riverside.jpg" alt="Гостиная квартиры с панорамным окном, креслами и видом на воду" />
+            <img class="project-slider__image" id="project-image" src="assets/project-admiral.jpg" alt="ROSTOV-ON-DON, ADMIRAL" />
             <figcaption class="project-slider__caption" id="project-caption"></figcaption>
           </figure>
           <p class="project-slider__counter" aria-hidden="true"><span id="current-number">01</span><span class="project-slider__counter-divider">/</span><span id="total-number">03</span></p>
         </div>
       </section>
-      <p class="showcase__note">Демонстрационный слайдер — три завершённых интерьерных проекта</p>
+      <p class="showcase__note"> </p>
     </main>
   </body>
 </html>
