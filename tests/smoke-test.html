@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Проверка слайдера</title>
+<body><iframe src="index.html" style="width:390px;height:844px"></iframe><pre id="result">RUNNING</pre><script>
+const iframe = document.querySelector('iframe');
+iframe.addEventListener('load', () => {
+  const doc = iframe.contentDocument;
+  const result = document.querySelector('#result');
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const current = () => doc.querySelector('#current-number').textContent;
+  try {
+    check(current() === '01', 'Начальный слайд должен быть первым');
+    doc.querySelector('.project-slider__arrow--next').click();
+    check(current() === '02', 'Стрелка вперёд должна включить второй слайд');
+    doc.querySelector('.project-slider__arrow--next').click();
+    doc.querySelector('.project-slider__arrow--next').click();
+    check(current() === '01', 'После последнего слайда должен идти первый');
+    doc.querySelector('.project-slider__arrow--previous').click();
+    check(current() === '03', 'Перед первым слайдом должен идти последний');
+    doc.querySelectorAll('.project-slider__dot')[1].click();
+    check(current() === '02', 'Вторая точка должна открыть второй слайд');
+    check(doc.querySelectorAll('.project-slider__dot.is-active').length === 1, 'Должна быть ровно одна активная точка');
+    check(doc.querySelectorAll('.project-slider__tab[aria-current="true"]').length === 1, 'Должна быть ровно одна активная вкладка');
+    doc.querySelectorAll('.project-slider__tab')[2].click();
+    check(current() === '03', 'Третья ссылка должна открыть третий слайд');
+    doc.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    check(current() === '01', 'Клавиша вправо также должна переключать по кругу');
+    check(doc.querySelector('#project-image').alt.length > 0, 'У изображения должен быть alt-текст');
+    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Страница не должна расширяться за ширину экрана');
+    result.textContent = 'PASS: стрелки и кольцевая логика; точки; ссылки; активные состояния; клавиатура; alt; мобильная ширина';
+  } catch (error) {
+    result.textContent = `FAIL: ${error.message}`;
+  }
+});
+</script></body>
