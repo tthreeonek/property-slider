@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#131313" />
     <meta
       name="description"
-      content="Completed projects — a slider with finished interior design projects: Rostov-on-Don, Admiral; Sochi Thieves; Rostov-on-Don Patriotic."
+      content="Слайдер завершённых проектов интерьеров: Rostov-on-Don, Admiral; Sochi Thieves; Rostov-on-Don Patriotic."
     />
-    <title>Completed projects</title>
+    <title>Завершённые проекты — слайдер</title>
     <link rel="preload" href="assets/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
@@ -16,7 +16,7 @@
   </head>
   <body>
     <main class="showcase">
-      <section class="project-slider" aria-roledescription="carousel" aria-label="Completed projects">
+      <section class="project-slider" aria-roledescription="карусель" aria-label="Завершённые проекты">
         <div class="project-slider__details">
           <h1 class="project-slider__title"><span>Completed</span> <span>projects</span></h1>
 
@@ -48,38 +48,38 @@
             </div>
           </dl>
 
-          <div class="project-slider__controls" role="group" aria-label="Slider controls">
-            <button class="project-slider__arrow project-slider__arrow--previous" type="button" aria-label="Previous project">
+          <div class="project-slider__controls" role="group" aria-label="Управление слайдером">
+            <button class="project-slider__arrow project-slider__arrow--previous" type="button" aria-label="Предыдущий проект">
               <svg viewBox="0 0 43 16" aria-hidden="true" focusable="false">
                 <path d="M42 8H2M8.5 1.5 2 8l6.5 6.5" />
               </svg>
             </button>
 
-            <div class="project-slider__dots" role="group" aria-label="Choose a slide">
+            <div class="project-slider__dots" role="group" aria-label="Выбор слайда">
               <button
                 class="project-slider__dot is-active"
                 type="button"
                 data-slide-index="0"
-                aria-label="Slide 1: Rostov-on-Don, Admiral"
+                aria-label="Слайд 1: Rostov-on-Don, Admiral"
                 aria-pressed="true"
               ></button>
               <button
                 class="project-slider__dot"
                 type="button"
                 data-slide-index="1"
-                aria-label="Slide 2: Sochi Thieves"
+                aria-label="Слайд 2: Sochi Thieves"
                 aria-pressed="false"
               ></button>
               <button
                 class="project-slider__dot"
                 type="button"
                 data-slide-index="2"
-                aria-label="Slide 3: Rostov-on-Don Patriotic"
+                aria-label="Слайд 3: Rostov-on-Don Patriotic"
                 aria-pressed="false"
               ></button>
             </div>
 
-            <button class="project-slider__arrow project-slider__arrow--next" type="button" aria-label="Next project">
+            <button class="project-slider__arrow project-slider__arrow--next" type="button" aria-label="Следующий проект">
               <svg viewBox="0 0 43 16" aria-hidden="true" focusable="false">
                 <path d="M1 8h41M41 8l-6.5-6.5M41 8l-6.5 6.5" />
               </svg>
@@ -88,7 +88,7 @@
         </div>
 
         <div class="project-slider__visual">
-          <nav class="project-slider__navigation" aria-label="Projects">
+          <nav class="project-slider__navigation" aria-label="Проекты">
             <a class="project-slider__tab is-active" href="#slide-1" data-slide-index="0" aria-current="true">Rostov-on-Don, Admiral.</a>
             <a class="project-slider__tab" href="#slide-2" data-slide-index="1">Sochi Thieves</a>
             <a class="project-slider__tab" href="#slide-3" data-slide-index="2">Rostov-on-Don Patriotic</a>
@@ -99,7 +99,7 @@
               class="project-slider__image"
               id="project-image"
               src="assets/project-admiral.jpg"
-              alt="Living room with a panoramic window, dark curtains, two armchairs and round coffee tables"
+              alt="Гостиная с панорамным окном, тёмными шторами, двумя креслами и круглыми столиками"
               width="680"
               height="482"
             />

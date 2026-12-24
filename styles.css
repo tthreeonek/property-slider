@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Completed projects — slider
-   Layout follows the Figma mockup "Slider": frames 1440 x 796,
-   left text column at x = 135, photo 680 x 482 at x = 626, y = 176.
-   All sizes are design pixels multiplied by --u, which keeps the frame
-   proportional on any screen width.
+   Слайдер «Completed projects»
+   Вёрстка по макету Figma «Slider»: кадр 1440 x 796,
+   левая текстовая колонка с x = 135, фото 680 x 482 в точке x = 626, y = 176.
+   Все размеры — пиксели макета, умноженные на --u: так кадр остаётся
+   пропорциональным на любой ширине экрана.
    ========================================================================== */
 
 @font-face {
@@ -55,7 +55,7 @@
   --font-display: 'Yeseva One', 'Times New Roman', Georgia, serif;
   --font-body: 'Nunito Sans', 'Segoe UI', Arial, sans-serif;
 
-  /* One design pixel of the 1440px-wide mockup frame. */
+  /* Один пиксель макета шириной 1440. */
   --u: calc(min(100vw, 1440px) / 1440);
 }
 
@@ -94,7 +94,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Frame
+   Кадр
    -------------------------------------------------------------------------- */
 
 .showcase {
@@ -112,7 +112,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Left column: title, description, facts, controls
+   Левая колонка: заголовок, описание, факты, управление
    -------------------------------------------------------------------------- */
 
 .project-slider__details {
@@ -133,7 +133,7 @@ a:focus-visible {
   display: block;
 }
 
-/* Gold line to the right of the second title line ("PROJECTS ———"). */
+/* Золотая линия справа от второй строки заголовка («PROJECTS ———»). */
 .project-slider__title::after {
   position: absolute;
   top: calc(54 * var(--u));
@@ -183,7 +183,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Controls: long arrows with three dots between them
+   Управление: длинные стрелки и три точки между ними
    -------------------------------------------------------------------------- */
 
 .project-slider__controls {
@@ -254,7 +254,7 @@ a:focus-visible {
   transition: background-color 160ms ease;
 }
 
-/* Larger clickable area without changing the look of the dots. */
+/* Увеличенная область клика без изменения внешнего вида точки. */
 .project-slider__dot::before {
   position: absolute;
   inset: calc(-6 * var(--u));
@@ -270,7 +270,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Right column: tabs above the photo and the photo itself
+   Правая колонка: вкладки над фото и само фото
    -------------------------------------------------------------------------- */
 
 .project-slider__visual {
@@ -359,7 +359,7 @@ a:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   Mobile: one column, photo on top, text below (fixed, readable sizes)
+   Мобильная версия: одна колонка, фото сверху, текст снизу (фиксированные читаемые размеры)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 760px) {
