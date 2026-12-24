@@ -1,114 +1,127 @@
-const projects = [
+/* ==========================================================================
+   Completed projects — slider logic (vanilla JavaScript, no libraries)
+   Data of all slides is stored in one array; a single render function
+   updates every part of the slider.
+   ========================================================================== */
+
+const slides = [
   {
-    title: 'ROSTOV-ON-DON, ADMIRAL.',
-    city: 'Ростов-на-Дону, район Адмирал',
-    area: '86 м²',
-    duration: '4 месяца',
-    budget: 'от 4,8 млн ₽',
+    tab: 'Rostov-on-Don, Admiral.',
+    city: 'Rostov-on-Don',
+    district: 'LCD admiral',
+    area: '81 m2',
+    time: '3.5 months',
+    cost: 'Upon request',
     image: 'assets/project-admiral.jpg',
-    alt: 'Гостиная с панорамными окнами, креслами и журнальными столиками',
+    alt: 'Living room with a panoramic window, dark curtains, two armchairs and round coffee tables',
   },
   {
-    title: 'SOCHI THIEVES',
-    city: 'Сочи, микрорайон Бытха',
-    area: '74 м²',
-    duration: '3 месяца',
-    budget: 'от 4,2 млн ₽',
+    tab: 'Sochi Thieves',
+    city: 'Sochi',
+    district: 'Thieves',
+    area: '105 m2',
+    time: '4 months',
+    cost: 'Upon request',
     image: 'assets/project-thieves.png',
-    alt: 'SOCHI THIEVES',
+    alt: 'Dining room with a textured wall, a TV on a sideboard and a hanging chandelier',
   },
   {
-    title: 'ROSTOV-ON-DON PATRIOTIC',
-    city: 'Ростов-на-Дону, ЖК «Патриот»',
-    area: '92 м²',
-    duration: '5 месяцев',
-    budget: 'от 5,1 млн ₽',
+    tab: 'Rostov-on-Don Patriotic',
+    city: 'Rostov-on-Don',
+    district: 'Patriotic',
+    area: '93 m2',
+    time: '3 months',
+    cost: 'Upon request',
     image: 'assets/project-patriotic.jpg',
-    alt: 'ROSTOV-ON-DON PATRIOTIC',
+    alt: 'Modern living room with wall shelves, a white TV stand and a coffee table on a grey carpet',
   },
 ];
 
+const slider = document.querySelector('.project-slider');
+
 const elements = {
-  city: document.querySelector('#project-city'),
-  area: document.querySelector('#project-area'),
-  duration: document.querySelector('#project-duration'),
-  budget: document.querySelector('#project-budget'),
-  image: document.querySelector('#project-image'),
-  navigation: document.querySelector('.project-slider__navigation'),
-  dots: document.querySelector('.project-slider__dots'),
-  currentNumber: document.querySelector('#current-number'),
-  totalNumber: document.querySelector('#total-number'),
+  tabs: slider.querySelectorAll('.project-slider__tab'),
+  dots: slider.querySelectorAll('.project-slider__dot'),
+  previous: slider.querySelector('.project-slider__arrow--previous'),
+  next: slider.querySelector('.project-slider__arrow--next'),
+  city: slider.querySelector('#project-city'),
+  area: slider.querySelector('#project-area'),
+  time: slider.querySelector('#project-time'),
+  cost: slider.querySelector('#project-cost'),
+  image: slider.querySelector('#project-image'),
 };
 
-let activeIndex = 0;
-const padNumber = (number) => String(number).padStart(2, '0');
+let currentIndex = 0;
 
-function createControls() {
-  projects.forEach((project, index) => {
-    const link = document.createElement('a');
-    link.className = 'project-slider__tab';
-    link.href = `#project-${index + 1}`;
-    link.textContent = project.title;
-    link.dataset.slideIndex = index;
-    link.setAttribute('aria-controls', 'project-image');
-    elements.navigation.append(link);
-
-    const dot = document.createElement('button');
-    dot.className = 'project-slider__dot';
-    dot.type = 'button';
-    dot.dataset.slideIndex = index;
-    dot.setAttribute('aria-label', `Show project ${index + 1}: ${project.title}`);
-    elements.dots.append(dot);
-  });
+/* Brings any index into the valid ring range: -1 -> last, length -> 0. */
+function normalizeIndex(index) {
+  const count = slides.length;
+  return ((index % count) + count) % count;
 }
 
+/* The single function that switches slides. It updates the slide content,
+   the active tab above the slider and the active dot. */
 function showSlide(index) {
-  activeIndex = (index + projects.length) % projects.length;
-  const project = projects[activeIndex];
+  currentIndex = normalizeIndex(index);
+  const slide = slides[currentIndex];
 
-  elements.city.textContent = project.city;
-  elements.area.textContent = project.area;
-  elements.duration.textContent = project.duration;
-  elements.budget.textContent = project.budget;
-  elements.image.src = project.image;
-  elements.image.alt = project.alt;
-  elements.currentNumber.textContent = padNumber(activeIndex + 1);
-  elements.totalNumber.textContent = padNumber(projects.length);
+  /* City is shown in two lines: the city on the first, the district on the second. */
+  const cityLine = document.createElement('span');
+  cityLine.textContent = slide.city;
+  const districtLine = document.createElement('span');
+  districtLine.textContent = slide.district;
+  elements.city.replaceChildren(cityLine, districtLine);
 
-  elements.navigation.querySelectorAll('.project-slider__tab').forEach((link, linkIndex) => {
-    const isActive = linkIndex === activeIndex;
-    link.classList.toggle('is-active', isActive);
-    if (isActive) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
+  elements.area.textContent = slide.area;
+  elements.time.textContent = slide.time;
+  elements.cost.textContent = slide.cost;
+
+  elements.image.src = slide.image;
+  elements.image.alt = slide.alt;
+
+  /* Restart the fade-in animation on every switch. */
+  elements.image.style.animation = 'none';
+  void elements.image.offsetWidth;
+  elements.image.style.animation = '';
+
+  elements.tabs.forEach((tab, i) => {
+    const isActive = i === currentIndex;
+    tab.classList.toggle('is-active', isActive);
+    if (isActive) {
+      tab.setAttribute('aria-current', 'true');
+    } else {
+      tab.removeAttribute('aria-current');
+    }
   });
 
-  elements.dots.querySelectorAll('.project-slider__dot').forEach((dot, dotIndex) => {
-    const isActive = dotIndex === activeIndex;
+  elements.dots.forEach((dot, i) => {
+    const isActive = i === currentIndex;
     dot.classList.toggle('is-active', isActive);
     dot.setAttribute('aria-pressed', String(isActive));
   });
 }
 
-createControls();
-showSlide(activeIndex);
+/* --- Controls ----------------------------------------------------------- */
 
-document.querySelector('.project-slider__arrow--previous').addEventListener('click', () => showSlide(activeIndex - 1));
-document.querySelector('.project-slider__arrow--next').addEventListener('click', () => showSlide(activeIndex + 1));
+elements.previous.addEventListener('click', () => showSlide(currentIndex - 1));
+elements.next.addEventListener('click', () => showSlide(currentIndex + 1));
 
-elements.navigation.addEventListener('click', (event) => {
-  const link = event.target.closest('[data-slide-index]');
-  if (!link) return;
-  event.preventDefault();
-  showSlide(Number(link.dataset.slideIndex));
+elements.dots.forEach((dot) => {
+  dot.addEventListener('click', () => showSlide(Number(dot.dataset.slideIndex)));
 });
 
-elements.dots.addEventListener('click', (event) => {
-  const dot = event.target.closest('[data-slide-index]');
-  if (dot) showSlide(Number(dot.dataset.slideIndex));
+elements.tabs.forEach((tab) => {
+  tab.addEventListener('click', (event) => {
+    event.preventDefault();
+    showSlide(Number(tab.dataset.slideIndex));
+  });
 });
 
+/* Keyboard support: left/right arrows switch slides by ring. */
 document.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === 'ArrowLeft') showSlide(activeIndex - 1);
-  if (event.key === 'ArrowRight') showSlide(activeIndex + 1);
+  if (event.key === 'ArrowLeft') showSlide(currentIndex - 1);
+  if (event.key === 'ArrowRight') showSlide(currentIndex + 1);
 });
+
+showSlide(currentIndex);

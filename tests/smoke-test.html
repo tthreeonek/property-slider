@@ -6,41 +6,54 @@ const iframe = document.querySelector('iframe');
 const result = document.querySelector('#result');
 const waitForSlider = setInterval(() => {
   const doc = iframe.contentDocument;
-  if (!doc || doc.querySelectorAll('.project-slider__tab').length !== 3 || doc.querySelectorAll('.project-slider__dot').length !== 3) return;
+  if (!doc || !doc.querySelector('#project-city') || doc.querySelectorAll('.project-slider__tab').length !== 3) return;
   clearInterval(waitForSlider);
 
   const check = (condition, message) => { if (!condition) throw new Error(message); };
-  const current = () => doc.querySelector('#current-number').textContent;
+  const texts = (s) => doc.querySelector(s).textContent.replace(/\s+/g, ' ').trim();
+  const city = () => [...doc.querySelectorAll('#project-city span')].map((el) => el.textContent.trim()).join(' ');
+  const activeTab = () => [...doc.querySelectorAll('.project-slider__tab.is-active')].map((el) => el.textContent.trim());
+  const activeDot = () => [...doc.querySelectorAll('.project-slider__dot.is-active')].map((el) => el.dataset.slideIndex);
   try {
-    check(current() === '01', 'Начальный слайд должен быть первым');
-    check(doc.querySelectorAll('.project-slider__tab')[0].textContent === 'ROSTOV-ON-DON, ADMIRAL.', 'Подпись первого объекта должна совпадать с макетом');
-    check(doc.querySelector('#project-image').getAttribute('src').includes('project-admiral.jpg'), 'Должно загружаться изображение из архива макета');
-    check(doc.querySelector('#project-city').textContent === 'Ростов-на-Дону, район Адмирал', 'Первый проект показывает город');
-    check(doc.querySelector('#project-area').textContent === '86 м²', 'Первый проект показывает площадь');
-    check(doc.querySelector('#project-duration').textContent === '4 месяца', 'Первый проект показывает срок ремонта');
-    check(doc.querySelector('#project-budget').textContent === 'от 4,8 млн ₽', 'Первый проект показывает стоимость');
-    check(doc.querySelectorAll('.project-slider__tab')[1].textContent === 'SOCHI THIEVES', 'Подпись второго объекта должна совпадать с макетом');
-    check(doc.querySelectorAll('.project-slider__tab')[2].textContent === 'ROSTOV-ON-DON PATRIOTIC', 'Подпись третьего объекта должна совпадать с макетом');
+    check(city() === 'Rostov-on-Don LCD admiral', 'Первый слайд: город и район');
+    check(texts('#project-area') === '81 m2', 'Первый слайд: площадь');
+    check(texts('#project-time') === '3.5 months', 'Первый слайд: срок ремонта');
+    check(texts('#project-cost') === 'Upon request', 'Первый слайд: стоимость ремонта');
+    check(doc.querySelector('#project-image').getAttribute('src').includes('project-admiral.jpg'), 'Первый слайд: фото');
+    check(activeTab().length === 1 && activeTab()[0] === 'Rostov-on-Don, Admiral.', 'Активна первая ссылка');
+    check(activeDot().length === 1 && activeDot()[0] === '0', 'Активна первая точка');
+
     doc.querySelector('.project-slider__arrow--next').click();
-    check(current() === '02', 'Стрелка вперёд должна включить второй слайд');
-    check(doc.querySelector('#project-city').textContent === 'Сочи, микрорайон Бытха', 'На втором слайде обновляется город');
-    check(doc.querySelector('#project-area').textContent === '74 м²', 'На втором слайде обновляется площадь');
+    check(city() === 'Sochi Thieves', 'Стрелка вперёд: второй слайд (город)');
+    check(texts('#project-area') === '105 m2', 'Второй слайд: площадь');
+    check(texts('#project-time') === '4 months', 'Второй слайд: срок');
+    check(doc.querySelector('#project-image').getAttribute('src').includes('project-thieves.png'), 'Второй слайд: фото');
+    check(activeTab()[0] === 'Sochi Thieves', 'Активна вторая ссылка');
+    check(activeDot()[0] === '1', 'Активна вторая точка');
+
     doc.querySelector('.project-slider__arrow--next').click();
+    check(city() === 'Rostov-on-Don Patriotic', 'Стрелка вперёд: третий слайд');
+    check(texts('#project-area') === '93 m2', 'Третий слайд: площадь');
+    check(texts('#project-time') === '3 months', 'Третий слайд: срок');
     doc.querySelector('.project-slider__arrow--next').click();
-    check(current() === '01', 'После последнего слайда должен идти первый');
+    check(city() === 'Rostov-on-Don LCD admiral', 'После последнего слайда — первый');
     doc.querySelector('.project-slider__arrow--previous').click();
-    check(current() === '03', 'Перед первым слайдом должен идти последний');
+    check(city() === 'Rostov-on-Don Patriotic', 'Перед первым слайдом — последний');
+
     doc.querySelectorAll('.project-slider__dot')[1].click();
-    check(current() === '02', 'Вторая точка должна открыть второй слайд');
-    check(doc.querySelectorAll('.project-slider__dot.is-active').length === 1, 'Должна быть ровно одна активная точка');
-    check(doc.querySelectorAll('.project-slider__tab[aria-current="true"]').length === 1, 'Должна быть ровно одна активная вкладка');
+    check(city() === 'Sochi Thieves', 'Вторая точка открывает второй слайд');
+    check(activeDot()[0] === '1', 'Активная точка обновилась');
+
     doc.querySelectorAll('.project-slider__tab')[2].click();
-    check(current() === '03', 'Третья ссылка должна открыть третий слайд');
+    check(city() === 'Rostov-on-Don Patriotic', 'Третья ссылка открывает третий слайд');
+    check(activeTab()[0] === 'Rostov-on-Don Patriotic', 'Активная ссылка обновилась');
+    check(doc.querySelectorAll('[aria-current="true"]').length === 1, 'Ровно одна активная ссылка (aria-current)');
+
     doc.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
-    check(current() === '01', 'Клавиша вправо также должна переключать по кругу');
-    check(doc.querySelector('#project-image').alt === 'Гостиная с панорамными окнами, креслами и журнальными столиками', 'Для первого фото задан alt-текст');
-    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Страница не должна расширяться за ширину экрана');
-    result.textContent = 'PASS: кольцевая логика; точки; ссылки; активные состояния; клавиатура; alt; мобильная ширина';
+    check(city() === 'Rostov-on-Don LCD admiral', 'Клавиша вправо переключает по кругу');
+
+    check(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth, 'Нет горизонтальной прокрутки на 390px');
+    result.textContent = 'PASS: стрелки по кругу; точки; ссылки; активные состояния; данные; фото; клавиатура; мобильная ширина';
   } catch (error) {
     result.textContent = `FAIL: ${error.message}`;
   }

@@ -1,60 +1,111 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0c0c0c" />
-    <meta name="description" content="Completed projects — residential interiors." />
+    <meta name="theme-color" content="#131313" />
+    <meta
+      name="description"
+      content="Completed projects — a slider with finished interior design projects: Rostov-on-Don, Admiral; Sochi Thieves; Rostov-on-Don Patriotic."
+    />
     <title>Completed projects</title>
+    <link rel="preload" href="assets/fonts/yeseva-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <main class="showcase" aria-label="Завершённые проекты интерьеров">
-      <section class="project-slider" aria-roledescription="карусель" aria-label="Подборка объектов">
+    <main class="showcase">
+      <section class="project-slider" aria-roledescription="carousel" aria-label="Completed projects">
         <div class="project-slider__details">
-          <h1 class="project-slider__title"><img src="assets/completed-projects.svg" alt="Completed projects" /></h1>
+          <h1 class="project-slider__title"><span>Completed</span> <span>projects</span></h1>
+
+          <p class="project-slider__description">
+            Only a small part of the work performed by our company is presented<br />
+            on the site. For 14 years on in the construction<br />
+            market we have made happy more than 1000 families.
+          </p>
 
           <dl class="project-slider__facts">
             <div class="project-slider__fact">
-              <dt>CITY:</dt>
-              <dd id="project-city" aria-label="City"></dd>
+              <dt class="project-slider__fact-label">City:</dt>
+              <dd class="project-slider__fact-value project-slider__fact-value--city" id="project-city">
+                <span>Rostov-on-Don</span>
+                <span>LCD admiral</span>
+              </dd>
             </div>
             <div class="project-slider__fact">
-              <dt>APARTMENT AREA:</dt>
-              <dd id="project-area" aria-label="Apartment area"></dd>
+              <dt class="project-slider__fact-label">Apartment area:</dt>
+              <dd class="project-slider__fact-value" id="project-area">81 m2</dd>
             </div>
             <div class="project-slider__fact">
-              <dt>REPAIR TIME:</dt>
-              <dd id="project-duration" aria-label="Repair time"></dd>
+              <dt class="project-slider__fact-label">Repair time:</dt>
+              <dd class="project-slider__fact-value" id="project-time">3.5 months</dd>
             </div>
             <div class="project-slider__fact">
-              <dt>REPAIR COST:</dt>
-              <dd id="project-budget" aria-label="Repair cost"></dd>
+              <dt class="project-slider__fact-label">Repair cost:</dt>
+              <dd class="project-slider__fact-value" id="project-cost">Upon request</dd>
             </div>
           </dl>
 
-          <div class="project-slider__controls" aria-label="Управление слайдами">
-            <button class="project-slider__arrow project-slider__arrow--previous" type="button" aria-label="Предыдущий проект">
-              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M31 8H2M2 8l6-6M2 8l6 6" /></svg>
+          <div class="project-slider__controls" role="group" aria-label="Slider controls">
+            <button class="project-slider__arrow project-slider__arrow--previous" type="button" aria-label="Previous project">
+              <svg viewBox="0 0 43 16" aria-hidden="true" focusable="false">
+                <path d="M42 8H2M8.5 1.5 2 8l6.5 6.5" />
+              </svg>
             </button>
-            <div class="project-slider__dots" role="group" aria-label="Выбрать проект"></div>
-            <button class="project-slider__arrow project-slider__arrow--next" type="button" aria-label="Следующий проект">
-              <svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h29m0 0-6-6m6 6-6 6" /></svg>
+
+            <div class="project-slider__dots" role="group" aria-label="Choose a slide">
+              <button
+                class="project-slider__dot is-active"
+                type="button"
+                data-slide-index="0"
+                aria-label="Slide 1: Rostov-on-Don, Admiral"
+                aria-pressed="true"
+              ></button>
+              <button
+                class="project-slider__dot"
+                type="button"
+                data-slide-index="1"
+                aria-label="Slide 2: Sochi Thieves"
+                aria-pressed="false"
+              ></button>
+              <button
+                class="project-slider__dot"
+                type="button"
+                data-slide-index="2"
+                aria-label="Slide 3: Rostov-on-Don Patriotic"
+                aria-pressed="false"
+              ></button>
+            </div>
+
+            <button class="project-slider__arrow project-slider__arrow--next" type="button" aria-label="Next project">
+              <svg viewBox="0 0 43 16" aria-hidden="true" focusable="false">
+                <path d="M1 8h41M41 8l-6.5-6.5M41 8l-6.5 6.5" />
+              </svg>
             </button>
           </div>
         </div>
 
         <div class="project-slider__visual">
-          <nav class="project-slider__navigation" aria-label="Проекты"></nav>
+          <nav class="project-slider__navigation" aria-label="Projects">
+            <a class="project-slider__tab is-active" href="#slide-1" data-slide-index="0" aria-current="true">Rostov-on-Don, Admiral.</a>
+            <a class="project-slider__tab" href="#slide-2" data-slide-index="1">Sochi Thieves</a>
+            <a class="project-slider__tab" href="#slide-3" data-slide-index="2">Rostov-on-Don Patriotic</a>
+          </nav>
+
           <figure class="project-slider__figure">
-            <img class="project-slider__image" id="project-image" src="assets/project-admiral.jpg" alt="ROSTOV-ON-DON, ADMIRAL" />
-            <figcaption class="project-slider__caption" id="project-caption"></figcaption>
+            <img
+              class="project-slider__image"
+              id="project-image"
+              src="assets/project-admiral.jpg"
+              alt="Living room with a panoramic window, dark curtains, two armchairs and round coffee tables"
+              width="680"
+              height="482"
+            />
           </figure>
-          <p class="project-slider__counter" aria-hidden="true"><span id="current-number">01</span><span class="project-slider__counter-divider">/</span><span id="total-number">03</span></p>
         </div>
       </section>
-      <p class="showcase__note"> </p>
     </main>
   </body>
 </html>
